@@ -11,6 +11,8 @@ dependencies = [
     "sqlalchemy",
     "psycopg2-binary",
     "asyncpg",
+    "boto3",
+    "botocore",
 ]
 
 [project.optional-dependencies]

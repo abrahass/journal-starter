@@ -7,7 +7,7 @@
 		"ghcr.io/va-h/devcontainers-features/uv": {},
 		// TODO: Add one of these cloud CLI tools based on your needs:
         // "ghcr.io/devcontainers/features/azure-cli:1": {},
-        // "ghcr.io/devcontainers/features/aws-cli:1": {},
+    "ghcr.io/devcontainers/features/aws-cli:1": {}
         // "ghcr.io/devcontainers/features/gcloud:1": {}
 	},
   
@@ -19,13 +19,23 @@
     "8000": {
       "label": "FastAPI"
     }
-  }
+  },
   
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],
 
   // Configure tool-specific properties.
-	// "customizations": {},
+	"customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/workspaces/.venv/bin/python"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  }
 
   // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
 	// "remoteUser": "root"

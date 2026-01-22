@@ -3,6 +3,7 @@ from typing import AsyncGenerator
 from fastapi import APIRouter, HTTPException, Request, Depends
 from api.repositories.postgres_repository import PostgresDB
 from api.services.entry_service import EntryService
+from api.services import llm_service
 from api.models.entry import Entry, EntryCreate
 
 
@@ -75,6 +76,11 @@ async def update_entry(entry_id: str, entry_update: dict, entry_service: EntrySe
 # Return 404 if entry not found
 @router.delete("/entries/{entry_id}")
 async def delete_entry(entry_id: str, entry_service: EntryService = Depends(get_entry_service)):
+    entry = await entry_service.get_entry(entry_id)
+    if not entry:
+        raise HTTPException(status_code=404, detail="Entry not found")
+    await entry_service.delete_entry(entry_id)
+    return {"detail": "Entry deleted"}
     """
     TODO: Implement this endpoint to delete a specific journal entry
     
@@ -109,6 +115,16 @@ async def analyze_entry(entry_id: str, entry_service: EntryService = Depends(get
         "topics": ["topic1", "topic2", "topic3"],
         "created_at": "timestamp"
     }
+    """
+    entry = await entry_service.get_entry(entry_id)
+    if not entry:
+        raise HTTPException(status_code=404, detail="Entry not found")
+    text = f"{entry['work']} {entry['struggle']} {entry['intention']}"
+    analysis = await llm_service.analyze_journal_entry(entry_id, text)
+    return analysis
+
+
+    """
     
     TODO: Implement this endpoint. Steps:
     1. Fetch the entry from database using entry_service.get_entry(entry_id)
